@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { discard, enqueue, readBoard } from '../services/boardDb.js';
 import { session } from '../services/secureApi.js';
 import { syncBoard } from '../services/syncBoard.js';
+import { isStatusConflict } from '../services/statusConflict.js';
 
 const props = defineProps({ owner: { type: String, required: true } });
 const columns = [
@@ -17,6 +18,7 @@ const error = ref('');
 const online = ref(navigator.onLine);
 const pending = computed(() => new Map(queue.value.map(edit => [edit.taskId, edit])));
 const problems = computed(() => queue.value.filter(edit => edit.issue));
+const conflictCount = computed(() => queue.value.filter(isStatusConflict).length);
 const shown = computed(() => cards.value.map(card => {
   const edit = pending.value.get(card.id);
   return edit && !edit.issue ? { ...card, status: edit.status } : card;
@@ -89,6 +91,7 @@ onUnmounted(() => {
     <div class="board-summary" aria-live="polite">
       <span>{{ online ? 'Онлайн' : 'Офлайн' }}</span>
       <strong>У черзі: {{ queue.length }}</strong>
+      <strong>Конфліктів: {{ conflictCount }}</strong>
       <button class="button button-outline" :disabled="busy || !online" @click="synchronize">
         Синхронізувати
       </button>
