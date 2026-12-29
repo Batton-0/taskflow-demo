@@ -14,6 +14,7 @@
       <div class="info-card"><h3>Версія</h3><p>1.0.0 — навчальний проєкт</p></div>
     </main>
     <template #fixed><AppTabbar active="about" /></template>
+    <f7-block><f7-link href="/server-data/">Серверні дані</f7-link></f7-block>
   </f7-page>
 </template>
 
