@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "local": "wrangler dev --config worker/wrangler.jsonc --ip 127.0.0.1 --port 8787",
+    "test": "node --test",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
